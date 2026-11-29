@@ -1,0 +1,12 @@
+# Sampling parameters shared by every model and every stage.
+# These are the values used for the published runs in data/runs/.
+
+# Default repetitions per (model, language); override with `babel run --iterations N`.
+iterations = 5
+
+[params]
+temperature = 0.4
+top_p = 0.9
+top_k = 20        # non-standard OpenAI field; remove to leave it to the server default
+max_tokens = 4096
+seed = 42         # iteration i uses seed + i; remove for unseeded sampling

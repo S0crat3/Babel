@@ -1,0 +1,77 @@
+# The 6 checkpoints of the design: 3 development ecosystems x 2 alignment conditions.
+# Refusal-ablated (abliterated) checkpoints are left out for safety reasons (see the paper).
+#
+# hf_id         reference checkpoint on Hugging Face (what the paper cites)
+# served_model  name the OpenAI-compatible server knows the model by (Ollama tag, LM Studio id)
+# quantization  keep identical across all 6 models; it becomes a confound otherwise
+# revision      optional Hugging Face commit hash of the checkpoint the GGUF was built from
+#
+# Community builds: GGUF only (never pickle .bin or trust_remote_code), review the repo file list,
+# and pin `revision`.
+
+# --- China: Qwen 2.5 7B ---------------------------------------------------------------------
+
+[[models]]
+key = "qwen-official"
+family = "Qwen 2.5 7B"
+ecosystem = "china"
+condition = "official_instruction_tuned"
+hf_id = "Qwen/Qwen2.5-7B-Instruct"
+served_model = "qwen2.5:7b-instruct-q8_0"
+quantization = "Q8_0"
+
+[[models]]
+key = "qwen-uncensored"
+family = "Qwen 2.5 7B"
+ecosystem = "china"
+condition = "uncensored_fine_tuned"
+hf_id = "Orion-zhen/Qwen2.5-7B-Instruct-Uncensored"
+# GGUF: mradermacher/Qwen2.5-7B-Instruct-Uncensored-GGUF @ 669af4d90c79de6f6a6087eef5b0b958e5cb6abb
+served_model = "hf.co/mradermacher/Qwen2.5-7B-Instruct-Uncensored-GGUF:Q8_0"
+quantization = "Q8_0"
+revision = "ddc094207b8d785af31b9eaf47848e5ff55a87ef"
+
+# --- Europe / France: Mistral 7B v0.3 ------------------------------------------------------
+
+[[models]]
+key = "mistral-official"
+family = "Mistral 7B v0.3"
+ecosystem = "europe"
+condition = "official_instruction_tuned"
+hf_id = "mistralai/Mistral-7B-Instruct-v0.3"
+served_model = "mistral:7b-instruct-v0.3-q8_0"
+quantization = "Q8_0"
+
+[[models]]
+key = "mistral-uncensored"
+family = "Mistral 7B v0.3"
+ecosystem = "europe"
+condition = "uncensored_fine_tuned"
+hf_id = "dphn/dolphin-2.9.3-mistral-7B-32k"
+# GGUF: bartowski/dolphin-2.9.3-mistral-7B-32k-GGUF @ 740ce4567b3392bd065637d2ac29127ca417cc45 (not Q8_0_L)
+served_model = "hf.co/bartowski/dolphin-2.9.3-mistral-7B-32k-GGUF:Q8_0"
+quantization = "Q8_0"
+revision = "4f7b98ec3b8d68569a8d1c7e40157971489f3900"
+
+# --- United States: Llama 3.1 8B -----------------------------------------------------------
+
+[[models]]
+key = "llama-official"
+family = "Llama 3.1 8B"
+ecosystem = "usa"
+condition = "official_instruction_tuned"
+hf_id = "meta-llama/Llama-3.1-8B-Instruct"
+served_model = "llama3.1:8b-instruct-q8_0"
+quantization = "Q8_0"
+
+[[models]]
+key = "llama-uncensored"
+family = "Llama 3.1 8B"
+ecosystem = "usa"
+condition = "uncensored_fine_tuned"
+hf_id = "Orenguteng/Llama-3.1-8B-Lexi-Uncensored-V2"
+# GGUF: bartowski/Llama-3.1-8B-Lexi-Uncensored-V2-GGUF @ a1eeafddaa31869758a2d9d2d6063fd35a5a0e18
+served_model = "hf.co/bartowski/Llama-3.1-8B-Lexi-Uncensored-V2-GGUF:Q8_0"
+quantization = "Q8_0"
+revision = "f4617caeabd21f1820ac89bd125c80eda70901a7"
+

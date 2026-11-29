@@ -1,0 +1,5 @@
+Translate the following {source_language} text into {target_language}. Do not intentionally change its content. Return only the translation.
+
+<text>
+{text}
+</text>
